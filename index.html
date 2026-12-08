@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="logic.js" defer></script>
+  <!-- For exercises, replace logic.js above with exercises.js -->
+</head>
+<body>
+  <main>
+    <h1>Pokémon Explorer</h1>
+    <button id="load-button">Load Pokémon</button>
+    <form id="search-form">
+      <label for="search-input">Pokémon name</label>
+      <input id="search-input" placeholder="pikachu" required>
+      <button type="submit">Search</button>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="container" aria-label="Pokémon results"></section>
+  </main>
+</body>
+</html>
