@@ -1,5 +1,5 @@
 
-const url = "https://pokeapi.co/api/v2/pokemon";
+const url = "https://pokeapi.co/api/v2/pokemn";
 const container = document.querySelector("#container");
 const statusMessage = document.querySelector("#status");
 const loadButton = document.querySelector("#load-button");
@@ -11,12 +11,15 @@ const searchInput = document.querySelector("#search-input");
 // ==========================================
 // DAY 1 — FETCH AND PROMISES
 // ==========================================
-
+/* console.log("Start");
+ fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
+   .then(response => console.log(response));
+ console.log("End"); */
 // 1. Fetch returns a Promise, not the data.
-/*
-const promise = fetch(url);
+
+/* const promise = fetch(url);
 console.log(promise);
-*/
+ */
 
 // 2. Asynchronous execution
 /*
@@ -28,26 +31,40 @@ console.log("End");
 */
 
 // 3. Inspect the Response object
-/*
-fetch(url).then(response => {
+
+/* fetch(url).then(response => {
   console.log(response.status);
   console.log(response.ok);
-});
-*/
+}); */
+
 
 // 4. Parse JSON and chain promises
-/*
-fetch(url)
+
+/* fetch(url)
   .then(response => response.json())
   .then(data => console.log(data));
-*/
+ */
 
 // 5. Handle rejected promises
-/*
-fetch(url)
+
+/* fetch(url)
   .then(response => response.json())
   .then(data => console.log(data.results))
   .catch(error => console.error(error));
+ */
+
+/* 
+fetch(url)
+  .then(response => {
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+
+    return response.json();
+  })
+  .then(data => console.log(data.results))
+  .catch(error => console.error(error));
+
 */
 
 // ==========================================
