@@ -1,16 +1,86 @@
+//targte input filed and get a number-done
+const searchField= document.querySelector("#search-input")
 
-const url = "https://pokeapi.co/api/v2/pokemn";
-const container = document.querySelector("#container");
-const statusMessage = document.querySelector("#status");
-const loadButton = document.querySelector("#load-button");
-const searchForm = document.querySelector("#search-form");
-const searchInput = document.querySelector("#search-input");
+//create fuction with 2 paramet (the number) that makes the api call
 
-// Uncomment one numbered block at a time.
+async function getSinglePokemon( urlPokemon = "https://pokeapi.co/api/v2/pokemon", pokemonNumber,) {
+  fetch(urlPokemon + "/" + pokemonNumber)
+  .then(response=> response.json())
+  .then(data=>{
+    console.log(data)
+    renderPokemon(data)
 
-// ==========================================
-// DAY 1 — FETCH AND PROMISES
-// ==========================================
+  } )
+  .catch(error=> console.log(error))
+}
+
+//attach this fucntion to an event
+searchField.addEventListener("input", (event)=> {
+  getSinglePokemon(undefined, event.target.value)
+})
+
+function renderPokemon(pokemonObject) {
+  const targetContainer= document.querySelector("#container")
+  const newDiv= document.createElement("div")
+  targetContainer.append(newDiv)
+  newDiv.innerHTML = `
+  <h1> ${pokemonObject.name} </h1>
+  <h1> ${pokemonObject.base_experience} </h1>
+  <h1> ${pokemonObject.id} </h1>
+  <img src=${pokemonObject.sprites.front_default} />
+  `
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* async function getPokemons() {
+  fetch(url)
+  .then(response=>  response.json())
+  .then(data=>{
+    data.results.forEach(pokemon=>{
+    const targetContainer= document.querySelector("#container")
+    const newDiv= document.createElement("div")
+    targetContainer.append(newDiv)
+    newDiv.textContent = pokemon.name
+    })}
+  )
+  .catch(error=> console.log(error))
+}
+
+getPokemons() */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* console.log("Start");
  fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
    .then(response => console.log(response));
