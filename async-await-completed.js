@@ -6,6 +6,9 @@
 //    (Targeting, Creating, Appending, Manipulating)
 // 5. Add a click event listener to the load button
 //    (Remember to make the callback function async)
+//6. Create a let aray placeholder= explain why a let is better then const array
+//7. filter array, show filtered items
+//8. add for best practise try and catch block
 
 
 const url = "https://dummyjson.com/";
@@ -46,7 +49,7 @@ function showProducts(productsArray, amount = 6) {
         price.textContent = `$${product.price}`;
     });
 }
-
+getData()
 const button = document.querySelector("#load-button");
 
 button.addEventListener("click", async () => {
@@ -54,4 +57,26 @@ button.addEventListener("click", async () => {
     console.log(data);
 
     showProducts(data);
+});
+
+let productsArray = [];
+
+const button1 = document.querySelector("#load-button");
+const searchInput = document.querySelector("#search-input");
+
+// Fetch and display products
+button1.addEventListener("click", async () => {
+    productsArray = await getData();
+    showProducts(productsArray);
+});
+
+// Filter products while typing
+searchInput.addEventListener("input", (e) => {
+    const searchText = e.target.value.toLowerCase();
+
+    const filteredProducts = productsArray.filter(product => {
+        return product.title.toLowerCase().includes(searchText);
+    });
+
+    showProducts(filteredProducts);
 });
